@@ -1,0 +1,66 @@
+[
+  {
+    "id": "1760360797347-i9hy5i",
+    "createdAt": "2025-10-13T13:06:37.347Z",
+    "meta": {
+      "dest": "Manali",
+      "from": "Delhi",
+      "to": "Manali",
+      "start": "2025-10-13",
+      "days": 5,
+      "tier": 3000,
+      "transport": 4000,
+      "hotel": 2500
+    },
+    "budgetHtml": "\n      <div><strong>Destination:</strong> Manali</div>\n      <div><strong>Trip Days:</strong> 5</div>\n      <hr>\n      <div>Daily Spend (₹3,000 × 5): <span class=\"price\">₹15,000</span></div>\n      <div>Transport (total): <span class=\"price\">₹4,000</span></div>\n      <div>Hotel/Night (₹2,500 × 5): <span class=\"price\">₹12,500</span></div>\n      <hr>\n      <div><strong>Total Estimate:</strong> <span class=\"price\">₹31,500</span></div>\n      <div class=\"subtle\">Tip: For accuracy, fetch live hotel prices and adjust transport.</div>\n    ",
+    "itineraryHtml": "\n        <div><strong>Destination:</strong> Manali</div>\n        <div><strong>Start:</strong> 2025-10-13 • <strong>Days:</strong> 5</div>\n        <hr>\n        <div>Day 1: Old Manali Walk</div><div>Day 2: Naggar Castle</div><div>Day 3: Nicholas Roerich Art Gallery</div><div>Day 4: Hidimba Devi Temple</div><div>Day 5: Manu Temple</div>\n        <hr>\n        <div class=\"subtle\">Note: Include travel buffer (1–2 hrs intra-city).</div>\n      "
+  },
+  {
+    "id": "1760360800419-if4kcf",
+    "createdAt": "2025-10-13T13:06:40.419Z",
+    "meta": {
+      "dest": "Manali",
+      "from": "Delhi",
+      "to": "Manali",
+      "start": "2025-10-13",
+      "days": 5,
+      "tier": 3000,
+      "transport": 4000,
+      "hotel": 2500
+    },
+    "budgetHtml": "\n      <div><strong>Destination:</strong> Manali</div>\n      <div><strong>Trip Days:</strong> 5</div>\n      <hr>\n      <div>Daily Spend (₹3,000 × 5): <span class=\"price\">₹15,000</span></div>\n      <div>Transport (total): <span class=\"price\">₹4,000</span></div>\n      <div>Hotel/Night (₹2,500 × 5): <span class=\"price\">₹12,500</span></div>\n      <hr>\n      <div><strong>Total Estimate:</strong> <span class=\"price\">₹31,500</span></div>\n      <div class=\"subtle\">Tip: For accuracy, fetch live hotel prices and adjust transport.</div>\n    ",
+    "itineraryHtml": "\n        <div><strong>Destination:</strong> Manali</div>\n        <div><strong>Start:</strong> 2025-10-13 • <strong>Days:</strong> 5</div>\n        <hr>\n        <div>Day 1: Old Manali Walk</div><div>Day 2: Naggar Castle</div><div>Day 3: Nicholas Roerich Art Gallery</div><div>Day 4: Hidimba Devi Temple</div><div>Day 5: Manu Temple</div>\n        <hr>\n        <div class=\"subtle\">Note: Include travel buffer (1–2 hrs intra-city).</div>\n      "
+  },
+  {
+    "id": "1760361487556-1fdrba",
+    "createdAt": "2025-10-13T13:18:07.556Z",
+    "meta": {
+      "dest": "Manali",
+      "from": "Delhi",
+      "to": "Manali",
+      "start": "2025-10-13",
+      "days": 5,
+      "tier": 3000,
+      "transport": 4000,
+      "hotel": 2500
+    },
+    "budgetHtml": "",
+    "itineraryHtml": ""
+  },
+  {
+    "id": "1760361502921-su8soo",
+    "createdAt": "2025-10-13T13:18:22.921Z",
+    "meta": {
+      "dest": "Manali",
+      "from": "Delhi",
+      "to": "Manali",
+      "start": "2025-10-13",
+      "days": 5,
+      "tier": 3000,
+      "transport": 4000,
+      "hotel": 2500
+    },
+    "budgetHtml": "",
+    "itineraryHtml": ""
+  }
+]

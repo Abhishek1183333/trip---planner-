@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget • Trip Planner</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="actions">
+        <button id="themeToggle" class="ghost small-btn" type="button" aria-label="Toggle theme">🌙 Dark</button>
+      </div>
+      <div class="brand">🧳 Trip Planner</div>
+      <button id="menuToggle" class="ghost small-btn hamburger" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="primaryNav">
+        <li><a href="assistant.html"> Assistant</a></li>
+        <li><a href="index.html"> Home</a></li>
+        <li><a href="budget.html"> Budget</a></li>
+        <li><a href="itinerary.html"> Itinerary</a></li>
+        <li><a href="transport.html"> Transport</a></li>
+        <li><a href="hotels.html"> Hotels & Food</a></li>
+        <li><a href="safety.html"> Safety</a></li>
+        <li><a href="export.html"> Export</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="container">
+    <h1>Smart Travel Suggestions</h1>
+    <p class="muted">Get best places by month and estimate budget by place and days.</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>Plan Bold. Travel Smart.</h1>
+      <p>Your AI co-pilot for where to go and how much to carry.</p>
+      <div class="hero-actions">
+        <a href="#monthSuggest" class="btn primary">Best by Month</a>
+        <a href="#placeEstimate" class="btn ghost">Estimate Budget</a>
+        <a href="#aiSuggest" class="btn ghost">AI Suggest</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="card image-card" id="monthSuggest" style="--card-bg:url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1600&auto=format&fit=crop');">
+      <div class="card-hero"></div>
+      <h2>Best Place by Month</h2>
+      <div class="row">
+        <label>Month</label>
+        <select id="monthSelectNew">
+          <option value="">Use current month</option>
+          <option value="0">January</option>
+          <option value="1">February</option>
+          <option value="2">March</option>
+          <option value="3">April</option>
+          <option value="4">May</option>
+          <option value="5">June</option>
+          <option value="6">July</option>
+          <option value="7">August</option>
+          <option value="8">September</option>
+          <option value="9">October</option>
+          <option value="10">November</option>
+          <option value="11">December</option>
+        </select>
+      </div>
+      <button id="monthBtn" type="button">Suggest Best Places</button>
+      <div id="monthResult" class="result"></div>
+    </section>
+
+    <section class="card image-card" id="placeEstimate" style="--card-bg:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop');">
+      <div class="card-hero"></div>
+      <h2>Place-based Budget Estimator</h2>
+      <div class="row">
+        <label>Place</label>
+        <input id="estPlace" type="text" placeholder="e.g., Manali" />
+      </div>
+      <div class="row">
+        <label>Days</label>
+        <input id="estDays" type="number" min="1" placeholder="e.g., 5" />
+      </div>
+      <div class="row">
+        <label>From City</label>
+        <input id="estFrom" type="text" placeholder="e.g., Delhi" value="Delhi" />
+      </div>
+      <div class="row">
+        <label>Tier</label>
+        <select id="estTier">
+          <option value="budget">Budget</option>
+          <option value="mid" selected>Mid</option>
+          <option value="luxury">Luxury</option>
+        </select>
+      </div>
+      <button id="estBtn" type="button">Estimate Budget</button>
+      <div id="estResult" class="result"></div>
+    </section>
+    
+    <section class="card image-card" id="aiSuggest" style="--card-bg:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1600&auto=format&fit=crop');">
+      <div class="card-hero"></div>
+      <h2>AI Suggest Places (India)</h2>
+      <p class="muted">Enter your total budget and from-city. I’ll suggest destinations that fit your budget for the selected days.</p>
+      <div class="row">
+        <label>From City</label>
+        <input id="suggestFrom" type="text" placeholder="e.g., Delhi" value="Delhi" />
+      </div>
+      <div class="row">
+        <label>Total Budget</label>
+        <input id="suggestBudget" type="number" min="0" placeholder="e.g., 30000" />
+      </div>
+      <div class="row">
+        <label class="subtle">Days</label>
+        <input id="suggestDays" type="number" min="1" placeholder="(leave blank to use Trip Days above)" />
+      </div>
+      <button id="suggestBtn" type="button">AI Suggest Places</button>
+      <div id="suggestResult" class="result"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p class="muted small">Tip: For live prices, integrate hotel/transport APIs.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

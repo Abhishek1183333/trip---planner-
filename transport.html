@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transport • Trip Planner</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="actions">
+        <button id="themeToggle" class="ghost small-btn" type="button" aria-label="Toggle theme">🌙 Dark</button>
+      </div>
+      <div class="brand">🧳 Trip Planner</div>
+      <button id="menuToggle" class="ghost small-btn hamburger" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="primaryNav">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="budget.html">💰 Budget</a></li>
+        <li><a href="itinerary.html">🗺️ Itinerary</a></li>
+        <li><a href="transport.html">🚆 Transport</a></li>
+        <li><a href="hotels.html">🏨🍽️ Hotels & Food</a></li>
+        <li><a href="safety.html">🚨 Safety</a></li>
+        <li><a href="export.html">📄 Export</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="container">
+    <h1>Transport</h1>
+    <p class="muted">Compare routes and options.</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>Move Smart. Save Time.</h1>
+      <p>Quick links to maps and rides from your chosen cities.</p>
+      <div class="hero-actions">
+        <a href="#transport" class="btn primary">Open Tools</a>
+        <a href="budget.html" class="btn ghost">Budget</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="card image-card" id="transport" style="--card-bg:url('https://images.unsplash.com/photo-1482192505345-5655af888cc4?q=80&w=1600&auto=format&fit=crop');">
+      <div class="card-hero"></div>
+      <div class="row">
+        <label>From</label>
+        <input id="fromCity" type="text" placeholder="e.g., Delhi" />
+      </div>
+      <div class="row">
+        <label>To</label>
+        <input id="toCity" type="text" placeholder="e.g., Manali" />
+      </div>
+      <div class="row">
+        <button id="openUber" type="button">Book Uber (Web)</button>
+        <button id="openOla" type="button">Open Ola</button>
+        <button id="openRapido" type="button">Rapido Near Me</button>
+        <button id="openGoogleMaps" type="button">Open Google Maps</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p class="muted small">Use Uber for quick cabs and Google Maps for detailed routes.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

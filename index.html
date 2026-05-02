@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Planner</title>
+  <!-- Simple, readable styles -->
+  <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Inline SVG sprite: reusable icons -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+      </symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="7" width="18" height="13" rx="2" ry="2"/>
+        <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+        <path d="M3 13h18"/>
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polygon points="16 8 14 14 8 16 10 10 16 8"/>
+      </symbol>
+    </svg>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <div class="actions">
+          <button id="themeToggle" class="ghost small-btn" type="button" aria-label="Toggle theme">
+            <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-0.15em">
+              <use href="#i-moon"></use>
+            </svg>
+            <span style="margin-left:0.4em">Dark</span>
+          </button>
+        </div>
+        <div class="brand">
+          <svg aria-hidden="true" width="1.1em" height="1.1em" style="vertical-align:-0.15em">
+            <use href="#i-briefcase"></use>
+          </svg>
+          <span style="margin-left:0.35em">Trip Planner</span>
+        </div>
+        <button id="menuToggle" class="ghost small-btn hamburger" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg aria-hidden="true" width="1.2em" height="1.2em">
+            <use href="#i-menu"></use>
+          </svg>
+        </button>
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="assistant.html"> Assistant</a></li>
+          <li><a href="index.html">>Home</a></li>
+          <li><a href="budget.html"> Budget</a></li>
+          <li><a href="itinerary.html"> Itinerary</a></li>
+          <li><a href="transport.html"> Transport</a></li>
+          <li><a href="hotels.html"> Hotels & Food</a></li>
+          <li><a href="safety.html"> Safety</a></li>
+          <li><a href="export.html"> Export</a></li>
+        </ul>
+      </div>
+    </nav>
+  <header class="container">
+    <h1>Trip Planner MVP</h1>
+    <p class="muted">Budget calculator • Itinerary generator • Transport • Hotels & Food • Safety • PDF Export</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>Discover. Plan. Go.</h1>
+      <p>Smart tools to pick the right place and the right budget.</p>
+      <div class="hero-actions">
+        <a href="#quickForm" class="btn primary">Quick Plan</a>
+        <a href="#budget" class="btn ghost">Budget</a>
+        <a href="#itinerary" class="btn ghost">Itinerary</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="container card image-card" id="quickForm" style="--card-bg:url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1600&auto=format&fit=crop');">
+    <div class="card-hero"></div>
+    <h2>
+      <svg aria-hidden="true" width="1.1em" height="1.1em" style="vertical-align:-0.2em">
+        <use href="#i-compass"></use>
+      </svg>
+      <span style="margin-left:0.3em">Quick Planner Form</span>
+    </h2>
+    <p class="muted">Fill the form and click Generate Plan. We will calculate budget and draft an itinerary.</p>
+    <form id="plannerForm" class="form-grid">
+      <div>
+        <label for="qFrom">From City</label>
+        <input id="qFrom" type="text" placeholder="e.g., Delhi" />
+      </div>
+      <div>
+        <label for="qTo">To City (Destination)</label>
+        <input id="qTo" type="text" placeholder="e.g., Manali" />
+      </div>
+      <div>
+        <label for="qStart">Start Date</label>
+        <input id="qStart" type="date" />
+      </div>
+      <div>
+        <label for="qDays">Days (1–7)</label>
+        <input id="qDays" type="number" min="1" max="7" value="5" />
+      </div>
+      <div class="full">
+        <label>Interests</label>
+        <div class="chips">
+          <label><input name="qInterests" type="checkbox" value="heritage" checked /> Heritage</label>
+          <label><input name="qInterests" type="checkbox" value="temple" /> Temple</label>
+          <label><input name="qInterests" type="checkbox" value="trek" /> Trek</label>
+          <label><input name="qInterests" type="checkbox" value="beach" /> Beach</label>
+          <label><input name="qInterests" type="checkbox" value="food" /> Food</label>
+        </div>
+      </div>
+      <div>
+        <label for="qTier">Budget Tier (per day)</label>
+        <select id="qTier">
+          <option value="1500">Budget (₹1,500)</option>
+          <option value="3000" selected>Mid (₹3,000)</option>
+          <option value="6000">Luxury (₹6,000)</option>
+        </select>
+      </div>
+      <div>
+        <label for="qTransport">Transport (total)</label>
+        <input id="qTransport" type="number" min="0" value="4000" />
+      </div>
+      <div>
+        <label for="qHotel">Hotel / Night</label>
+        <input id="qHotel" type="number" min="0" value="2500" />
+      </div>
+      <div class="full btns">
+        <button class="primary" type="submit">Generate Plan</button>
+        <button class="ghost" type="reset">Reset</button>
+        <button class="ghost" type="button" onclick="window.openAssistant && window.openAssistant()">🤖 Open Assistant</button>
+      </div>
+    </form>
+    <p class="subtle">This form also fills the sections below so you can tweak further.</p>
+  </section>
+
+  <main class="container grid">
+    <!-- Budget Calculator -->
+    <section class="card image-card" id="budget" style="--card-bg:url('https://images.unsplash.com/photo-1518544801976-3e159e50e5bb?q=80&w=1600&auto=format&fit=crop');">
+      <div class="card-hero"></div>
+      <h2>1) Budget Calculator</h2>
+      <p class="muted">Simple estimate: per-day tier + transport + hotel/night</p>
+      <form id="budgetForm">
+        <div class="row">
+          <label>Destination</label>
+          <input id="destInput" type="text" placeholder="e.g., Manali" />
+        </div>
+        <div class="row">
+          <label>Trip Days</label>
+          <input id="daysInput" type="number" min="1" value="5" />
+        </div>
+        <div class="row">
+          <label>Budget Tier (per day)</label>
+          <select id="tierSelect">
+            <!-- Values are INR per day as examples -->
+            <option value="1500">Budget (₹1,500)</option>
+            <option value="3000" selected>Mid (₹3,000)</option>
+            <option value="6000">Luxury (₹6,000)</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Transport (total)</label>
+          <input id="transportInput" type="number" min="0" value="4000" />
+        </div>
+        <div class="row">
+          <label>Hotel / Night</label>
+          <input id="hotelInput" type="number" min="0" value="2500" />
+        </div>
+        <div class="row">
+          <label class="inline"><input id="manualBudget" type="checkbox" /> Enable manual edit</label>
+        </div>
+        <button type="submit">Calculate Budget</button>
+      </form>
+      <div id="budgetResult" class="result"></div>
+    </section>
+
+    <!-- Auto Itinerary Generator -->
+    <section class="card image-card" id="itinerary" style="--card-bg:url('https://images.unsplash.com/photo-1526779259212-939e64788e3c?q=80&w=1600&auto=format&fit=crop');">
+      <div class="card-hero"></div>
+      <h2>2) Auto Itinerary</h2>
+      <p class="muted">Draft plan (1–7 days) based on your interests</p>
+      <form id="itineraryForm">
+        <div class="row">
+          <label>Start Date</label>
+          <input id="startDate" type="date" />
+        </div>
+        <div class="row">
+          <label>Days</label>
+          <input id="itDays" type="number" min="1" max="7" value="5" />
+        </div>
+        <div class="row">
+          <label>Interests</label>
+          <div class="chips">
+            <label><input type="checkbox" value="heritage" checked /> Heritage</label>
+            <label><input type="checkbox" value="temple" /> Temple</label>
+            <label><input type="checkbox" value="trek" /> Trek</label>
+            <label><input type="checkbox" value="beach" /> Beach</label>
+            <label><input type="checkbox" value="food" /> Food</label>
+          </div>
+        </div>
+        <button type="submit">Generate Itinerary</button>
+      </form>
+      <div id="itineraryResult" class="result"></div>
+    </section>
+
+    <!-- Transport Links -->
+    <section class="card image-card" id="transport" style="--card-bg:url('https://images.unsplash.com/photo-1482192505345-5655af888cc4?q=80&w=1600&auto=format&fit=crop');">
+      <div class="card-hero"></div>
+      <h2>3) Transport</h2>
+      <p class="muted">Compare routes and options</p>
+      <div class="row">
+        <label>From</label>
+        <input id="fromCity" type="text" placeholder="e.g., Delhi" />
+      </div>
+      <div class="row">
+        <label>To</label>
+        <input id="toCity" type="text" placeholder="e.g., Manali" />
+      </div>
+      <div class="row">
+        <button id="openGoogleMaps" type="button">Open Google Maps</button>
+        <button id="openUber" type="button">Book Uber (Web)</button>
+        <button id="openOla" type="button">Open Ola</button>
+        <button id="openRapido" type="button">Rapido Near Me</button>
+      </div>
+    </section>
+
+    <!-- Hotels & Food -->
+    <section class="card image-card" id="hotels" style="--card-bg:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1600&auto=format&fit=crop');">
+      <div class="card-hero"></div>
+      <h2>4) Hotels & Food</h2>
+      <p class="muted">Find stays and local dishes</p>
+      <div class="row">
+        <button id="openGoogleHotels" type="button">Google Hotels</button>
+        <button id="openFoodSearch" type="button">Local Food Spots</button>
+      </div>
+      <div id="foodList" class="result"></div>
+    </section>
+
+    <!-- Safety & Emergency -->
+    <section class="card image-card" id="safety" style="--card-bg:url('https://images.unsplash.com/photo-1505236736731-2d5f7d3b4d83?q=80&w=1600&auto=format&fit=crop');">
+      <div class="card-hero"></div>
+      <h2>5) Safety & Emergency</h2>
+      <ul class="list">
+        <li><strong>Emergency (India):</strong> 112</li>
+        <li><strong>Ambulance:</strong> 102 • <strong>Police:</strong> 100 • <strong>Fire:</strong> 101</li>
+      </ul>
+      <div class="row">
+        <button id="nearestHospital" type="button">Nearest Hospital</button>
+        <button id="nearestPolice" type="button">Nearest Police</button>
+      </div>
+    </section>
+
+    <!-- PDF Export -->
+    <section class="card image-card" id="export" style="--card-bg:url('https://images.unsplash.com/photo-1483721310020-03333e577078?q=80&w=1600&auto=format&fit=crop');">
+      <div class="card-hero"></div>
+      <h2>7) Offline Export</h2>
+      <p class="muted">Save or print your plan</p>
+      <button id="exportPdf" type="button">Save as PDF</button>
+      <div class="row" style="margin-top:0.75rem">
+        <button id="savePlan" type="button">Save Plan</button>
+        <button id="loadPlans" type="button" class="ghost">Load Saved Plans</button>
+      </div>
+      <div id="plansList" class="result"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p class="muted small">Note: Demo uses offline data and public links. For production, integrate APIs (Google Places, Uber, etc.).</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

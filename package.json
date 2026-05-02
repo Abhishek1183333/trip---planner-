@@ -1,0 +1,9 @@
+{
+  "name": "trip-planner",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Trip Planner - Plan your trips with ease",
+  "scripts": {
+    "start": "echo \"Open index.html in your browser\" && exit 0"
+  }
+}
